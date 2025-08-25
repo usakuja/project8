@@ -1,4 +1,4 @@
-export const PORT = 5555;
+export const PORT = process.env.PORT || 5555;
 
 export const mongoDBURL =
 'mongodb+srv://umangsakuja007:Sakuja792@cluster0.vkiy6f5.mongodb.net/gasParty?retryWrites=true&w=majority&appName=Cluster0'
