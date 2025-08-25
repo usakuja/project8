@@ -21,8 +21,8 @@ const EditChallan = () => {
       try {
         // Fetch dropdown options (names) and challan data simultaneously
         const [namesRes, challanRes] = await Promise.all([
-          axios.get("http://localhost:5555/Dog"),
-          axios.get(`http://localhost:5555/challan/${id}`)
+          axios.get("https://project8-backend-1vyv.onrender.com/Dog"),
+          axios.get(`https://project8-backend-1vyv.onrender.com/challan/${id}`)
         ]);
 
         setDropdownOptions(namesRes.data);
@@ -168,7 +168,7 @@ const EditChallan = () => {
     };
 
     try {
-      await axios.put(`http://localhost:5555/challan/${id}`, payload);
+      await axios.put(`https://project8-backend-1vyv.onrender.com/challan/${id}`, payload);
       alert("Challan updated successfully!");
       navigate("/challans");
     } catch (error) {
@@ -182,7 +182,7 @@ const EditChallan = () => {
     if (!window.confirm("Are you sure you want to delete this challan?")) return;
 
     try {
-      await axios.delete(`http://localhost:5555/challan/${id}`);
+      await axios.delete(`https://project8-backend-1vyv.onrender.com/challan/${id}`);
       alert("Challan deleted successfully.");
       navigate("/daily-report");
     } catch (error) {

@@ -13,7 +13,7 @@ const HoldingDashboard = () => {
   useEffect(() => {
     const fetchDropdownOptions = async () => {
       try {
-        const res = await axios.get("http://localhost:5555/Dog");
+        const res = await axios.get("https://project8-backend-1vyv.onrender.com/Dog");
         setDropdownOptions(res.data);
         if (res.data.length > 0) {
           setSelectedName(res.data[0].name);
@@ -33,8 +33,8 @@ const HoldingDashboard = () => {
       setLoading(true);
       try {
         const [stockRes, cylindersRes] = await Promise.all([
-          axios.get(`http://localhost:5555/holding/${selectedName}`),
-          axios.get(`http://localhost:5555/holding/nos/${selectedName}`),
+          axios.get(`https://project8-backend-1vyv.onrender.com/holding/${selectedName}`),
+          axios.get(`https://project8-backend-1vyv.onrender.com/holding/nos/${selectedName}`),
         ]);
         setStockSummary(stockRes.data);
         setCylindersData(cylindersRes.data);

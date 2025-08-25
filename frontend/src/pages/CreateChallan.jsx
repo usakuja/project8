@@ -16,7 +16,7 @@ const CreateChallan = () => {
   useEffect(() => {
     const fetchDropdownOptions = async () => {
       try {
-        const res = await axios.get("http://localhost:5555/Dog");
+        const res = await axios.get("https://project8-backend-1vyv.onrender.com/Dog");
         setDropdownOptions(res.data);
         if (res.data.length > 0) {
           setSelectedName(res.data[0].name);
@@ -117,7 +117,7 @@ const CreateChallan = () => {
     };
 
     try {
-      await axios.post("http://localhost:5555/challan", payload);
+      await axios.post("https://project8-backend-1vyv.onrender.com/challan", payload);
       alert("Challan created successfully!");
 
       // Reset states here:

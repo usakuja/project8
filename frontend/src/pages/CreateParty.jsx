@@ -13,7 +13,7 @@ const CreateParty = () => {
 
   const fetchParties = async () => {
     try {
-      const response = await axios.get('http://localhost:5555/Dog');
+      const response = await axios.get('https://project8-backend-1vyv.onrender.com/Dog');
       setParties(response.data);
     } catch (error) {
       console.error('Failed to fetch parties:', error);
@@ -30,7 +30,7 @@ const CreateParty = () => {
     }
 
     try {
-      await axios.post('http://localhost:5555/Dog', { name: sanitizedPartyName });
+      await axios.post('https://project8-backend-1vyv.onrender.com/Dog', { name: sanitizedPartyName });
       setMessage(`Party "${sanitizedPartyName}" created successfully!`);
       setPartyName('');
       fetchParties();

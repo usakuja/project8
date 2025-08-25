@@ -14,7 +14,7 @@ const History = () => {
     setLoading(true);
     try {
       const res = await fetch(
-        `http://localhost:5555/history-summary/latest-cylinders?type=${selectedOption}`
+        `https://project8-backend-1vyv.onrender.com/history-summary/latest-cylinders?type=${selectedOption}`
       );
       const data = await res.json();
       const sortedData = data.sort((a, b) => new Date(a.date) - new Date(b.date));
@@ -45,7 +45,7 @@ const fetchTableForSubmit = async () => {
 
   setLoading(true);
   try {
-    const res = await fetch(`http://localhost:5555/history-summary/cylinder-history?type=${dropdownValue}&number=${textInput}`);
+    const res = await fetch(`https://project8-backend-1vyv.onrender.com/history-summary/cylinder-history?type=${dropdownValue}&number=${textInput}`);
     const data = await res.json();
 
     // Sort by date descending

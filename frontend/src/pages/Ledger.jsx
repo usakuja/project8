@@ -119,7 +119,7 @@ export default function GasLedger() {
   useEffect(() => {
     const fetchDropdownOptions = async () => {
       try {
-        const res = await axios.get("http://localhost:5555/Dog");
+        const res = await axios.get("https://project8-backend-1vyv.onrender.com/Dog");
         setDropdownOptions(res.data);
         if (res.data.length > 0) {
           setSelectedName(res.data[0].name);
@@ -140,7 +140,7 @@ export default function GasLedger() {
     setError(null);
 
     fetch(
-      `http://localhost:5555/ledger?partyName=${selectedName}&year=${month.split("-")[0]}&month=${month.split("-")[1]}`
+      `https://project8-backend-1vyv.onrender.com/ledger?partyName=${selectedName}&year=${month.split("-")[0]}&month=${month.split("-")[1]}`
     )
       .then(res => {
         if (!res.ok) throw new Error("Network response was not ok");
