@@ -67,6 +67,9 @@ function DailyReport() {
     });
   });
 
+  // ✅ Sort data alphabetically by party name
+  data.sort((a, b) => a.name.localeCompare(b.name));
+
   return (
     <div className="py-20 max-w-6xl mx-auto p-4 sm:p-6">
       <h2 className="text-xl sm:text-2xl font-semibold mb-4">Daily Gas Report</h2>
