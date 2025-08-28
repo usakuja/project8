@@ -1,12 +1,13 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+
 function DailyReport() {
   const [date, setDate] = useState("");
   const [data, setData] = useState([]);
   const [error, setError] = useState(null);
   const inputRef = useRef();
   const navigate = useNavigate();
-  // Set default date to day before yesterday
+
   useEffect(() => {
     const defaultDate = new Date();
     defaultDate.setDate(defaultDate.getDate() - 2);
@@ -14,7 +15,6 @@ function DailyReport() {
     setDate(formatted);
   }, []);
 
-  // Fetch data whenever date changes
   useEffect(() => {
     if (date) fetchData();
   }, [date]);
@@ -40,7 +40,7 @@ function DailyReport() {
 
   const displayDate = (dateStr) => {
     const d = new Date(dateStr);
-    return d.toLocaleDateString("en-GB"); // dd/mm/yyyy
+    return d.toLocaleDateString("en-GB");
   };
 
   const getGasTypes = () => {
@@ -52,6 +52,7 @@ function DailyReport() {
   };
 
   const gasTypes = getGasTypes();
+
   const totals = gasTypes.reduce((acc, type) => {
     acc[type] = { fullCount: 0, emptyCount: 0 };
     return acc;
@@ -71,10 +72,7 @@ function DailyReport() {
       <h2 className="text-xl sm:text-2xl font-semibold mb-4">Daily Gas Report</h2>
 
       <div className="flex flex-col items-center sm:flex-row sm:justify-start sm:items-center gap-3 mb-6">
-        <div
-          className="relative w-full sm:w-auto"
-          onClick={() => inputRef.current?.showPicker()}
-        >
+        <div className="relative w-full sm:w-auto" onClick={() => inputRef.current?.showPicker()}>
           <input
             ref={inputRef}
             type="date"
@@ -102,155 +100,74 @@ function DailyReport() {
       {data.length > 0 ? (
         <div className="overflow-x-auto">
           <table className="min-w-full border border-gray-300 rounded-lg divide-y divide-gray-200">
-           <thead className="bg-gray-100">
-  <tr>
-    <th className="px-3 py-2 text-left font-medium text-gray-700 border-r">Party Name</th>
-    {gasTypes.map((type) => (
-      <th key={type} className="px-3 py-2 text-left font-medium text-gray-700 border-r">
-        {type.toUpperCase()}
-      </th>
-    ))}
-    <th className="px-3 py-2 text-left font-medium text-gray-700">Edit</th>
-  </tr>
-</thead>
-<tbody className="bg-white divide-y divide-gray-200">
-  {(() => {
-    const partyMap = {};
-    data.forEach((entry) => {
-      partyMap[entry.name] = partyMap[entry.name] ? partyMap[entry.name] + 1 : 1;
-    });
-
-    const nameRendered = {};
-    return data.map(({ _id, name, types }, idx) => {
-      const fullRow = (
-        <tr key={_id} className="hover:bg-gray-50">
-          {!nameRendered[name] ? (
-            <td
-              rowSpan={partyMap[name]}
-              className="px-3 py-2 border-r border-gray-300 font-medium text-gray-800 align-top"
-            >
-              {name}
-            </td>
-          ) : null}
-          {gasTypes.map((type) => {
-            const gas = types.find((t) => t.type === type);
-            const full = gas?.fullCount || 0;
-            const empty = gas?.emptyCount || 0;
-
-            if (full === 0 && empty === 0) return <td key={type} className="px-3 py-2 border-r" />;
-
-            return (
-              <td key={type} className="px-3 py-2 border-r whitespace-nowrap text-sm sm:text-base">
-                {full > 0 && (
-                  <span className="text-green-600 font-semibold">{full}F</span>
-                )}
-                {full > 0 && empty > 0 && <span>, </span>}
-                {empty > 0 && (
-                  <span className="text-red-600 font-semibold">{empty}E</span>
-                )}
-              </td>
-            );
-          })}
-          <td className="px-3 py-2 text-blue-600 hover:text-blue-800 cursor-pointer">
-           <button
-      onClick={() => navigate(`/edit-challan/${_id}`)}
-      title="Edit Challan"
-      className="text-blue-600 hover:text-blue-800"
-    >
-      ✏️
-    </button>
-          </td>
-        </tr>
-      );
-
-      nameRendered[name] = true;
-      return fullRow;
-    });
-  })()}
-</tbody>
-<tfoot className="bg-gray-50 font-semibold">
-  <tr>
-    <td className="px-3 py-2 border-r border-gray-300">Totals</td>
-    {gasTypes.map((type) => {
-      const { fullCount, emptyCount } = totals[type];
-      return (
-        <td key={type} className="px-3 py-2 border-r border-gray-300 text-sm sm:text-base">
-          {fullCount > 0 && (
-            <span className="text-green-700">{fullCount}F</span>
-          )}
-          {fullCount > 0 && emptyCount > 0 && <span>, </span>}
-          {emptyCount > 0 && (
-            <span className="text-red-700">{emptyCount}E</span>
-          )}
-        </td>
-      );
-    })}
-    <td></td>
-  </tr>
-</tfoot>
- {/* <thead className="bg-gray-100">
+            <thead className="bg-gray-100">
               <tr>
-                <th className="text-left px-3 sm:px-4 py-2 font-medium text-gray-700 border-r border-gray-300 whitespace-nowrap">
-                  Party Name
-                </th>
+                <th className="px-3 py-2 text-left font-medium text-gray-700 border-r">Party Name</th>
                 {gasTypes.map((type) => (
-                  <th
-                    key={type}
-                    className="text-left px-3 sm:px-4 py-2 font-medium text-gray-700 border-r border-gray-300 whitespace-nowrap"
-                  >
+                  <th key={type} className="px-3 py-2 text-left font-medium text-gray-700 border-r">
                     {type.toUpperCase()}
                   </th>
                 ))}
+                <th className="px-3 py-2 text-left font-medium text-gray-700">Edit</th>
               </tr>
             </thead>
             <tbody className="bg-white divide-y divide-gray-200">
               {data.map(({ _id, name, types }) => (
                 <tr key={_id} className="hover:bg-gray-50">
-                  <td className="px-3 sm:px-4 py-2 border-r border-gray-300 whitespace-nowrap">
+                  <td className="px-3 py-2 border-r border-gray-300 font-medium text-gray-800">
                     {name}
                   </td>
                   {gasTypes.map((type) => {
-                    const gasTypeData = types.find((t) => t.type === type);
-                    const full = gasTypeData?.fullCount || 0;
-                    const empty = gasTypeData?.emptyCount || 0;
+                    const gas = types.find((t) => t.type === type);
+                    const full = gas?.fullCount || 0;
+                    const empty = gas?.emptyCount || 0;
+
+                    if (full === 0 && empty === 0) return <td key={type} className="px-3 py-2 border-r" />;
 
                     return (
-                      <td
-                        key={type}
-                        className="px-3 sm:px-4 py-2 border-r border-gray-300 text-sm sm:text-base whitespace-nowrap break-words"
-                      >
+                      <td key={type} className="px-3 py-2 border-r whitespace-nowrap text-sm sm:text-base">
                         {full > 0 && (
-                          <span className="font-semibold text-green-600">
-                            Full: <span className="font-normal">{full}</span>
-                          </span>
+                          <span className="text-green-600 font-semibold">{full}F</span>
                         )}
-                        {full > 0 && empty > 0 && <br />}
+                        {full > 0 && empty > 0 && <span>, </span>}
                         {empty > 0 && (
-                          <span className="font-semibold text-red-600">
-                            Empty: <span className="font-normal">{empty}</span>
-                          </span>
+                          <span className="text-red-600 font-semibold">{empty}E</span>
                         )}
                       </td>
                     );
                   })}
+                  <td className="px-3 py-2 text-blue-600 hover:text-blue-800 cursor-pointer">
+                    <button
+                      onClick={() => navigate(`/edit-challan/${_id}`)}
+                      title="Edit Challan"
+                      className="text-blue-600 hover:text-blue-800"
+                    >
+                      ✏️
+                    </button>
+                  </td>
                 </tr>
               ))}
             </tbody>
             <tfoot className="bg-gray-50 font-semibold">
               <tr>
-                <td className="px-3 sm:px-4 py-2 border-r border-gray-300 whitespace-nowrap">Totals</td>
-                {gasTypes.map((type) => (
-                  <td key={type} className="px-3 sm:px-4 py-2 border-r border-gray-300 text-sm sm:text-base">
-                    {totals[type].fullCount > 0 && (
-                      <div className="text-green-700">Full: {totals[type].fullCount}</div>
-                    )}
-                    {totals[type].emptyCount > 0 && (
-                      <div className="text-red-700">Empty: {totals[type].emptyCount}</div>
-                    )}
-                  </td>
-                ))}
+                <td className="px-3 py-2 border-r border-gray-300">Totals</td>
+                {gasTypes.map((type) => {
+                  const { fullCount, emptyCount } = totals[type];
+                  return (
+                    <td key={type} className="px-3 py-2 border-r border-gray-300 text-sm sm:text-base">
+                      {fullCount > 0 && (
+                        <span className="text-green-700">{fullCount}F</span>
+                      )}
+                      {fullCount > 0 && emptyCount > 0 && <span>, </span>}
+                      {emptyCount > 0 && (
+                        <span className="text-red-700">{emptyCount}E</span>
+                      )}
+                    </td>
+                  );
+                })}
+                <td></td>
               </tr>
-            </tfoot> */}
+            </tfoot>
           </table>
         </div>
       ) : (
